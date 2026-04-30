@@ -56,6 +56,14 @@ defmodule PiEx do
   @spec bash(GenServer.server(), String.t()) :: {:ok, PiEx.Response.t()} | {:error, term()}
   defdelegate bash(server, command), to: PiEx.Instance
 
+  @doc "Set steering mode: \"all\" batches queued steers, \"one-at-a-time\" delivers them individually."
+  @spec set_steering_mode(GenServer.server(), String.t()) :: :ok
+  defdelegate set_steering_mode(server, mode), to: PiEx.Instance
+
+  @doc "Set follow-up mode: \"all\" or \"one-at-a-time\"."
+  @spec set_follow_up_mode(GenServer.server(), String.t()) :: :ok
+  defdelegate set_follow_up_mode(server, mode), to: PiEx.Instance
+
   @doc "Respond to a UI request from Pi (select, confirm, input, etc.)."
   @spec respond_ui(GenServer.server(), String.t(), map()) :: :ok
   defdelegate respond_ui(server, request_id, response), to: PiEx.Instance

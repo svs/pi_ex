@@ -200,6 +200,13 @@ defmodule PiEx.Protocol do
   defp decode_parsed(%{"type" => "auto_retry_start"}), do: {:event, %Event.AutoRetryStart{}}
   defp decode_parsed(%{"type" => "auto_retry_end"}), do: {:event, %Event.AutoRetryEnd{}}
 
+  defp decode_parsed(%{"type" => "queue_update"} = data) do
+    {:event, %Event.QueueUpdate{
+      steering: data["steering"] || [],
+      follow_up: data["followUp"] || []
+    }}
+  end
+
   defp decode_parsed(%{"type" => "extension_error"} = data) do
     {:event, %Event.ExtensionError{message: data["message"], code: data["code"]}}
   end

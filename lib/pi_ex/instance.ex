@@ -140,6 +140,16 @@ defmodule PiEx.Instance do
   end
 
   @doc false
+  def set_steering_mode(server, mode) do
+    GenServer.call(server, {:set_steering_mode, mode})
+  end
+
+  @doc false
+  def set_follow_up_mode(server, mode) do
+    GenServer.call(server, {:set_follow_up_mode, mode})
+  end
+
+  @doc false
   def respond_ui(server, request_id, response) do
     GenServer.cast(server, {:respond_ui, request_id, response})
   end
@@ -187,6 +197,18 @@ defmodule PiEx.Instance do
 
   def handle_call({:bash, command}, from, %State{} = state) do
     send_correlated(state, %PiEx.Command.Bash{shell_command: command}, from)
+  end
+
+  def handle_call({:set_steering_mode, mode}, _from, %State{} = state) do
+    cmd = %PiEx.Command.SetSteeringMode{mode: mode}
+    write_command(state, cmd)
+    {:reply, :ok, state}
+  end
+
+  def handle_call({:set_follow_up_mode, mode}, _from, %State{} = state) do
+    cmd = %PiEx.Command.SetFollowUpMode{mode: mode}
+    write_command(state, cmd)
+    {:reply, :ok, state}
   end
 
   @impl true
